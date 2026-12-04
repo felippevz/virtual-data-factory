@@ -1,0 +1,19 @@
+# Arquivos grandes / backups locais
+*.zip
+
+# Senha do banco (veja vdf-api/src/main/resources/banco.exemplo.properties)
+banco.properties
+
+# Builds e dependências
+node_modules/
+dist/
+target/
+
+# Ambiente e ferramentas locais
+.env
+.env.*.local
+.claude/
+.idea/
+.vscode/
+__pycache__/
+*.pyc

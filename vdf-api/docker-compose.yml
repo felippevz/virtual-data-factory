@@ -1,0 +1,22 @@
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: vdf-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      TZ: America/Sao_Paulo
+    ports:
+      - "3306:3306"
+    volumes:
+      # Na primeira subida (volume vazio) o MySQL executa este script: cria o banco vdf com os dados de exemplo
+      - ./vdf_db_v3.sql:/docker-entrypoint-initdb.d/01-vdf_db_v3.sql:ro
+      - vdf-mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-proot"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+volumes:
+  vdf-mysql-data:
