@@ -2,8 +2,8 @@
 
 Sistema de controle de uma **linha de montagem de motores elétricos**: acompanha em tempo real cada posto da linha, o motor que está em cada um, o operador responsável, os defeitos e o resumo de produção do turno.
 
-Projeto Integrador · SENAI Faculdade de Tecnologia · Análise e Desenvolvimento de Sistemas (ADS) 2026.2 · Turma B
-Equipe: Felippe Vaz Pereira, Miguel Santana Dias e Fabio Silva.
+Projeto Integrador · SENAI Armando de Arruda Pereira · Análise e Desenvolvimento de Sistemas (ADS) 2026.2 · Turma A
+Equipe: Felippe Vaz Pereira, Miguel Santana Dias, Fabio Silva e Adrian Candido Rodrigues.
 
 ## Partes do projeto
 | Pasta | O que é | Tecnologias |
