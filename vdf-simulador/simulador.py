@@ -6,10 +6,16 @@ de posto em posto, tira do último posto (o que finaliza o motor como APROVADO o
 REPROVADO) e tem um botão para enviar um erro (defeito) a um motor que está na linha.
 
 Só usa a biblioteca padrão do Python (tkinter + urllib). Execute: python simulador.py
+
+O simulador não acessa o banco: ele chama a vdf-api, e a API grava no MySQL (RDS na AWS).
+O endereço da API vem, nesta ordem, de: argumento (python simulador.py http://IP:8081),
+variável de ambiente VDF_API_URL, arquivo .env desta pasta ou http://localhost:8081.
 """
 
 import json
+import os
 import random
+import sys
 import re
 import urllib.error
 import urllib.request
@@ -17,7 +23,26 @@ from datetime import datetime, time, timedelta
 import tkinter as tk
 from tkinter import scrolledtext, ttk
 
-API_PADRAO = "http://localhost:8081"
+API_LOCAL = "http://localhost:8081"
+
+
+def endereco_api():
+    """Endereço da vdf-api: argumento > VDF_API_URL > .env desta pasta > localhost."""
+    if len(sys.argv) > 1:
+        return sys.argv[1]
+    if os.environ.get("VDF_API_URL"):
+        return os.environ["VDF_API_URL"]
+    arquivo = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".env")
+    if os.path.exists(arquivo):
+        with open(arquivo, encoding="utf-8") as env:
+            for linha in env:
+                chave, _, valor = linha.strip().partition("=")
+                if chave.strip() == "VDF_API_URL" and valor.strip():
+                    return valor.strip().strip('"').strip("'")
+    return API_LOCAL
+
+
+API_PADRAO = endereco_api()
 
 
 # ---------------------------------------------------------------------------
@@ -271,7 +296,7 @@ class App(tk.Tk):
         controles = ttk.Frame(self, padding=8)
         controles.pack(fill="x")
         ttk.Label(controles, text="API").pack(side="left")
-        ttk.Entry(controles, textvariable=self.url, width=26).pack(side="left", padx=(4, 12))
+        ttk.Entry(controles, textvariable=self.url, width=34).pack(side="left", padx=(4, 12))
         ttk.Label(controles, text="Intervalo (s)").pack(side="left")
         ttk.Spinbox(controles, from_=1, to=60, textvariable=self.intervalo, width=4).pack(side="left", padx=(4, 12))
         ttk.Label(controles, text="Tempo em cada posto (s)").pack(side="left")
